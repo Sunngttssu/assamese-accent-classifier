@@ -22,7 +22,7 @@ Because no publicly available accent-labelled corpus currently exists for Assame
 - [System Pipeline & Methodology](#system-pipeline--methodology)
 - [Model Architectures](#model-architectures)
 - [Results & Performance Analysis](#results--performance-analysis)
-- [Repository Structure & External Assets](#repository-structure--external-assets)
+- [Repository Structure & Excluded Files](#repository-structure--excluded-files)
 - [Getting Started](#getting-started)
 - [Tech Stack](#tech-stack)
 - [Limitations & Future Scope](#limitations--future-scope)
@@ -183,7 +183,7 @@ Evaluated via the unified inference pipeline on 5 external speakers not included
 
 ---
 
-## Repository Structure & External Assets
+## Repository Structure & Excluded Files
 
 ```text
 assamese_accent_recognition/
@@ -194,14 +194,14 @@ assamese_accent_recognition/
 └── README.md              # Project documentation
 ```
 
-### External Downloads (Excluded from GitHub due to Size Limits)
-The full unpacked project archive is ~56.6 GB. Download the heavy directories below and place them in the repository root before training or inference:
+### Excluded Directories (GitHub Size Limits)
+Because the full unpacked project archive is ~56.6 GB, the following heavy directories are excluded from this repository via `.gitignore`:
 
-| Directory | Unpacked Size | Description | Link |
-| :--- | :---: | :--- | :--- |
-| `data/` | ~42.7 GB | Preprocessed Google FLEURS Assamese audio & clustering metadata | [Download Dataset](https://your-dataset-link-here) *(Source: [Google FLEURS](https://huggingface.co/datasets/google/fleurs))* |
-| `models/` | ~4.66 GB | Trained weights for MFCC-BiLSTM, Wav2Vec2-Base & XLSR-300M + BiLSTM | [Download Model Weights](https://your-models-link-here) |
-| `results/` | ~2.27 GB | Full training logs, metrics, and evaluation plots | [Download Results](https://your-results-link-here) |
+| Directory | Unpacked Size | Description |
+| :--- | :---: | :--- |
+| `data/` | ~42.7 GB | Preprocessed Google FLEURS Assamese audio & clustering metadata |
+| `models/` | ~4.66 GB | Trained weights for MFCC-BiLSTM, Wav2Vec2-Base & XLSR-300M + BiLSTM |
+| `results/` | ~2.27 GB | Full training logs, metrics, and evaluation plots |
 
 ---
 
@@ -215,8 +215,8 @@ The full unpacked project archive is ~56.6 GB. Download the heavy directories be
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone [https://github.com/](https://github.com/)<your-username>/assamese-accent-recognition.git
+   cd assamese-accent-recognition
    ```
 
 2. Create a virtual environment and install dependencies:
@@ -226,7 +226,7 @@ The full unpacked project archive is ~56.6 GB. Download the heavy directories be
    pip install -r requirements.txt
    ```
 
-3. Download `data/` and `models/` from the external links above and place them in the project root directory.
+3. Prepare the Google FLEURS Assamese dataset in a local `data/` directory and run the preprocessing, clustering, and training scripts inside `scripts/` to generate the trained checkpoints in `models/`.
 
 ### Running Inference
 Run the unified inference script on any `.wav` clip inside `test_audio/`:
